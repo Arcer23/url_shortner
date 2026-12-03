@@ -4,7 +4,6 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"fmt"
-	"net/http"
 	"time"
 )
 
@@ -21,12 +20,12 @@ var urlDB = make(map[string]URL)
 func generatingShortURL(OriginalURl string) string{
 	hasher := md5.New()
 	hasher.Write([]byte(OriginalURl))
-	fmt.Println("hasher : ", hasher)
+	// fmt.Println("hasher : ", hasher)
 	data := hasher.Sum(nil)
-	fmt.Println("hasher data : ", data)
+	// fmt.Println("hasher data : ", data)
 	hash := hex.EncodeToString(data)
-	fmt.Println("encoded string ", hash)
-	fmt.Println("final string", hash[:8])
+	// fmt.Println("encoded string ", hash)
+	// fmt.Println("final string", hash[:8])
 	return hash[:8]
 }
 func creatingURL(originalURl string) string {
@@ -44,13 +43,9 @@ func creatingURL(originalURl string) string {
 
 func main(){
 
-	fmt.Println(" this is the starting of the golang url shortner")
+
+	result := generatingShortURL("pranishkadel.com")
+	fmt.Println("this is the result of the url_shortner -> ", result)
 	
-	
-	fmt.Println("Server is running in the port 8000 ")
-	err := http.ListenAndServe(":8000", nil)
-	if err != nil {
-		fmt.Println("Error on starting the server : ", err)
-	}
 
 }
