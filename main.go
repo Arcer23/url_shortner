@@ -46,6 +46,11 @@ func main(){
 
 	result := generatingShortURL("pranishkadel.com")
 	fmt.Println("this is the result of the url_shortner -> ", result)
+
+	port := 8000
+	if port != 0{
+		fmt.Println("the server is running on the port 8000")
+	}
 	
 
 }
